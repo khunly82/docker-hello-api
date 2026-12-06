@@ -2,5 +2,6 @@ bin/
 obj/
 .git/
 *.md
+data/
 Dockerfile
 .dockerignore
