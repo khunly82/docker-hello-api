@@ -3,5 +3,8 @@ obj/
 .git/
 *.md
 data/
+db/
+compose.yaml
+.env
 Dockerfile
 .dockerignore

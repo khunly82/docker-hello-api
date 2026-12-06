@@ -36,6 +36,19 @@ Le SDK .NET n'est pas nécessaire sur le poste : la compilation se fait dans le 
 
 `data/stagiaires.csv` est un exemple de fichier à monter avec un bind mount (il est exclu de l'image par `.dockerignore`). Voir le chapitre 4 du cours.
 
+## Docker Compose
+
+`compose.yaml` décrit la stack complète : l'API, PostgreSQL (volume `pgdata`, script `db/init.sql` qui crée et remplit la table au premier démarrage) et Adminer.
+
+```powershell
+docker compose up -d --build
+curl.exe http://localhost:8082/stagiaires
+```
+
+- API : <http://localhost:8082> ; Adminer : <http://localhost:8081> (serveur `db`, utilisateur `postgres`).
+- Le mot de passe de la base vaut `secret` par défaut ; pour le changer, créer un fichier `.env` contenant `DB_PASSWORD=...` (ignoré par Git).
+- Arrêter et supprimer les conteneurs : `docker compose down` ; **et** les données : `docker compose down -v`.
+
 ## Versions
 
 Un tag `chapitre-N` marque l'état attendu à la fin de chaque chapitre du cours.
