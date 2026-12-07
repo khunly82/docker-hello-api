@@ -49,6 +49,14 @@ curl.exe http://localhost:8082/stagiaires
 - Le mot de passe de la base vaut `secret` par défaut ; pour le changer, créer un fichier `.env` contenant `DB_PASSWORD=...` (ignoré par Git).
 - Arrêter et supprimer les conteneurs : `docker compose down` ; **et** les données : `docker compose down -v`.
 
+## Sécurité
+
+Depuis le tag `chapitre-7`, l'image s'exécute avec un **utilisateur non-root** (`USER $APP_UID`, uid 1654 dans les images ASP.NET) ; le dossier `/data` lui appartient, donc un volume nommé vide y reste inscriptible. Exemple de lancement durci :
+
+```powershell
+docker run -d --name api -p 127.0.0.1:8082:8080 -v csv-data:/data --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges hello-api:7.0
+```
+
 ## Versions
 
 Un tag `chapitre-N` marque l'état attendu à la fin de chaque chapitre du cours.
