@@ -57,6 +57,18 @@ Depuis le tag `chapitre-7`, l'image s'exécute avec un **utilisateur non-root** 
 docker run -d --name api -p 127.0.0.1:8082:8080 -v csv-data:/data --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges hello-api:7.0
 ```
 
+## CI/CD
+
+`.github/workflows/docker.yml` (GitHub Actions) construit l'image et la publie sur le GitHub Container Registry :
+
+| Événement | Résultat |
+|---|---|
+| Pull request vers `main` | l'image est **construite** (vérification), **pas publiée** |
+| Push sur `main` | publiée avec les tags `sha-<commit>` et `latest` |
+| Tag `v1.2.3` | publiée avec les tags `1.2.3`, `1.2` et `sha-<commit>` |
+
+L'image est `ghcr.io/<propriétaire>/docker-hello-api`. Authentification : le `GITHUB_TOKEN` fourni par GitHub Actions (aucun secret à créer).
+
 ## Versions
 
 Un tag `chapitre-N` marque l'état attendu à la fin de chaque chapitre du cours.

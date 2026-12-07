@@ -1,6 +1,7 @@
 bin/
 obj/
 .git/
+.github/
 *.md
 data/
 db/
