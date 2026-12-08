@@ -30,7 +30,7 @@ jobs:
               id: meta
               uses: docker/metadata-action@v6
               with:
-                images: ${{ env.IMAGE_NAME }}
+                images: ghcr.io/khunly82/docker-hello-api
                 tags: |
                   type=sha
                   type=semver,pattern={{version}}
