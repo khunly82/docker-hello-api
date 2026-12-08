@@ -9,8 +9,9 @@ jobs:
     build:
         runs-on: ubuntu-latest
         steps:
-            - name: step 1
-              run: echo 42
+            - name: Checkout
+              uses: actions/checkout@v7
+            - run: ls -la
 
     # push sur le container registry
     # push:
